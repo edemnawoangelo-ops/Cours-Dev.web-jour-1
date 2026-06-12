@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cours 01 — Développement Web</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      background: #f5f4ef;
+      color: #1a1a1a;
+      padding: 24px 16px 60px;
+    }
+
+    .wrap {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* ── HERO ─────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, #534AB7 0%, #7F77DD 100%);
+      border-radius: 16px;
+      padding: 28px 28px 24px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.22);
+      border-radius: 20px;
+      padding: 3px 14px;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .hero h1 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .hero p {
+      font-size: 14px;
+      opacity: 0.88;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .hero-meta span {
+      font-size: 13px;
+      opacity: 0.9;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-meta span::before {
+      content: '□';
+      font-size: 14px;
+    }
+
+    /* ── NAV PILLS ────────────────────────────────────── */
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .nav-pill {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      color: #444;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-pill:hover {
+      background: #534AB7;
+      color: white;
+      border-color: #534AB7;
+    }
+
+    /* ── SECTION LABEL ────────────────────────────────── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      color: #888;
+      text-transform: uppercase;
+      margin: 20px 0 10px 2px;
+    }
+
+    /* ── BLOCK ────────────────────────────────────────── */
+    .block {
+      background: white;
+      border-radius: 12px;
+      border: 1px solid #e8e6e0;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .block-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .block-header:hover { background: #faf9f6; }
+
+    .time-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 20px;
+      white-space: nowrap;
+      min-width: 90px;
+      text-align: center;
+    }
+    .tb-theory   { background: #EEEDFE; color: #3C3489; }
+    .tb-practice { background: #E1F5EE; color: #0F6E56; }
+    .tb-break    { background: #f0ede6; color: #666; }
+
+    .block-title-wrap { flex: 1; }
+    .block-title    { font-size: 15px; font-weight: 600; color: #1a1a1a; }
+    .block-subtitle { font-size: 12px; color: #888; margin-top: 2px; }
+
+    .block-icons { display: flex; gap: 10px; align-items: center; }
+    .icon-sq {
+      width: 22px; height: 22px;
+      border: 1.5px solid #ccc;
+      border-radius: 4px;
+    }
+    .chevron {
+      font-size: 13px;
+      color: #aaa;
+      transition: transform 0.2s;
+      margin-left: 4px;
+    }
+    .block.open .chevron { transform: rotate(180deg); }
+
+    .block-body {
+      display: none;
+      padding: 0 16px 18px;
+    }
+    .block.open .block-body { display: block; }
+
+    .divider {
+      height: 1px;
+      background: #eeece6;
+      margin-bottom: 14px;
+    }
+
+    /* ── TRIO CARDS ───────────────────────────────────── */
+    .trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .trio-card {
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .trio-card .icon { font-size: 22px; margin-bottom: 6px; }
+    .trio-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .trio-card p  { font-size: 12px; line-height: 1.5; }
+    .tc-client { background: #E1F5EE; }
+    .tc-client h4, .tc-client p { color: #085041; }
+    .tc-reseau { background: #EEEDFE; }
+    .tc-reseau h4, .tc-reseau p { color: #26215C; }
+    .tc-serveur { background: #FAECE7; }
+    .tc-serveur h4, .tc-serveur p { color: #4A1B0C; }
+
+    /* ── TWO COLUMNS ──────────────────────────────────── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .info-card {
+      background: #faf9f6;
+      border-radius: 8px;
+      padding: 12px;
+      border: 1px solid #eeece6;
+    }
+    .info-card h4 {
+      font-size: 12px;
+      font-weight: 600;
+      color: #888;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .info-card h4::before { content: '□'; font-size: 12px; }
+    .info-card ul { list-style: none; }
+    .info-card ul li {
+      font-size: 13px;
+      color: #333;
+      padding: 4px 0;
+      border-bottom: 1px solid #eee;
+      line-height: 1.5;
+    }
+    .info-card ul li:last-child { border-bottom: none; }
+    .info-card ul li::before { content: "→ "; color: #8f88e0; font-size: 11px; }
+
+    /* ── TIP BOX ──────────────────────────────────────── */
+    .tip-box {
+      background: #fffaf0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-size: 13px;
+      color: #3a2a00;
+      line-height: 1.6;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .tip-box .tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .tip-box strong { color: #7a5200; }
+
+    /* ── OBJECTIVE BOX ────────────────────────────────── */
+    .obj-box {
+      background: #FAECE7;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #4A1B0C;
+      line-height: 1.6;
+    }
+    .obj-box strong { color: #993C1D; }
+
+    /* ── CODE BLOCK ───────────────────────────────────── */
+    .code-wrap {
+      background: #1e1e2e;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+    .code-wrap code {
+      font-family: 'Courier New', Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.75;
+      color: #cdd6f4;
+      white-space: pre;
+      display: block;
+    }
+    .c-tag   { color: #89b4fa; }
+    .c-attr  { color: #a6e3a1; }
+    .c-val   { color: #f38ba8; }
+    .c-cmt   { color: #6c7086; }
+    .c-prop  { color: #cba6f7; }
+    .c-num   { color: #fab387; }
+
+    /* ── TAG PILLS ────────────────────────────────────── */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 4px;
+    }
+    .tag-pill {
+      background: #EEEDFE;
+      color: #3C3489;
+      border-radius: 20px;
+      padding: 3px 13px;
+      font-size: 12px;
+      font-family: 'Courier New', monospace;
+      font-weight: 500;
+    }
+    .tag-sub {
+      font-size: 12px;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* ── PRACTICE BOX ─────────────────────────────────── */
+    .practice-box {
+      background: #E1F5EE;
+      border-radius: 8px;
+      padding: 14px;
+      margin: 10px 0;
+    }
+    .practice-box h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0F6E56;
+      margin-bottom: 8px;
+    }
+    .practice-box ol {
+      margin-left: 18px;
+    }
+    .practice-box ol li {
+      font-size: 13px;
+      color: #085041;
+      padding: 3px 0;
+      line-height: 1.6;
+    }
+
+    /* ── SUMMARY GRID ─────────────────────────────────── */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .summary-card {
+      background: #faf9f6;
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      border: 1px solid #eeece6;
+    }
+    .summary-card .num {
+      font-size: 26px;
+      font-weight: 700;
+      color: #534AB7;
+    }
+    .summary-card .lbl {
+      font-size: 11px;
+      color: #888;
+      margin-top: 3px;
+    }
+
+    /* ── CSS SAMPLE ───────────────────────────────────── */
+    .css-wrap {
+      background: #1e1e2e;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+    .css-wrap code {
+      font-family: 'Courier New', Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.75;
+      color: #cdd6f4;
+      white-space: pre;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ══ HERO ══ -->
+  <div class="hero">
+    <div class="hero-badge">COURS 01 — DÉVELOPPEMENT WEB</div>
+    <h1>Introduction au développement web</h1>
+    <p>Première séance : comprendre le web, maîtriser les fondamentaux HTML &amp; CSS, et créer votre première page web.</p>
+    <div class="hero-meta">
+      <span>2h30 au total</span>
+      <span>Théorie + Pratique</span>
+      <span>Débutants</span>
+    </div>
+  </div>
+
+  <!-- ══ NAV PILLS ══ -->
+  <div class="nav-pills">
+    <button class="nav-pill" onclick="toggleAll(true)">Tout ouvrir</button>
+    <button class="nav-pill" onclick="toggleAll(false)">Tout fermer</button>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PARTIE 1 — THÉORIQUE
+  ═══════════════════════════════════ -->
+  <div class="section-label">Partie 1 — Introduction théorique</div>
+
+  <!-- BLOC 1 : Comment fonctionne le web -->
+  <div class="block open" id="b1">
+    <div class="block-header" onclick="toggle('b1')">
+      <span class="time-badge tb-theory">0:00 – 0:20</span>
+      <div class="block-title-wrap">
+        <div class="block-title">Comment fonctionne le web ?</div>
+        <div class="block-subtitle">Concepts clés, acteurs, protocoles</div>
+      </div>
+      <div class="block-icons">
+        <div class="icon-sq"></div>
+        <div class="icon-sq"></div>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="block-body">
+      <div class="divider"></div>
+
+      <div class="trio">
+        <div class="trio-card tc-client">
+          <div class="icon">🖥️</div>
+          <h4>Client</h4>
+          <p>Le navigateur (Chrome, Firefox) qui envoie des requêtes</p>
+        </div>
+        <div class="trio-card tc-reseau">
+          <div class="icon">🌐</div>
+          <h4>Réseau</h4>
+          <p>Internet — transporte les données via TCP/IP et HTTP</p>
+        </div>
+        <div class="trio-card tc-serveur">
+          <div class="icon">🗄️</div>
+          <h4>Serveur</h4>
+          <p>Machine distante qui héberge et renvoie les fichiers</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="info-card">
+          <h4>Ce que le navigateur fait</h4>
+          <ul>
+            <li>Envoie une requête HTTP/HTTPS</li>
+            <li>Reçoit du HTML, CSS, JS</li>
+            <li>Interprète et affiche la page</li>
+            <li>Gère les interactions</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>Fichiers transmis</h4>
+          <ul>
+            <li>index.html — structure</li>
+            <li>style.css — apparence</li>
+            <li>script.js — comportement</li>
+            <li>Images, polices, vidéos…</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <p><strong>Analogie :</strong> le web, c'est comme commander un livre. Vous (client) faites une demande à la librairie (serveur). La poste (réseau) transporte le livre. Vous le lisez chez vous (navigateur).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOC 2 : HTML -->
+  <div class="block open" id="b2">
+    <div class="block-header" onclick="toggle('b2')">
+      <span class="time-badge tb-theory">0:20 – 0:50</span>
+      <div class="block-title-wrap">
+        <div class="block-title">HTML — La structure d'une page</div>
+        <div class="block-subtitle">Balises, attributs, hiérarchie DOM</div>
+      </div>
+      <div class="block-icons">
+        <div class="icon-sq"></div>
+        <div class="icon-sq"></div>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="block-body">
+      <div class="divider"></div>
+
+      <div class="obj-box">
+        <strong>Objectif :</strong> Comprendre que HTML est un langage de balisage qui définit le sens et la structure du contenu — titres, paragraphes, liens, images, listes…
+      </div>
+
+      <p style="font-size:13px;color:#888;margin-bottom:6px;">Structure minimale d'une page HTML :</p>
+      <div class="code-wrap">
+        <code><span class="c-cmt">&lt;!-- Structure de base --&gt;</span>
+<span class="c-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="c-tag">&lt;html</span> <span class="c-attr">lang</span>=<span class="c-val">"fr"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;head&gt;</span>
+    <span class="c-tag">&lt;meta</span> <span class="c-attr">charset</span>=<span class="c-val">"UTF-8"</span><span class="c-tag">&gt;</span>
+    <span class="c-tag">&lt;title&gt;</span>Ma première page<span class="c-tag">&lt;/title&gt;</span>
+  <span class="c-tag">&lt;/head&gt;</span>
+  <span class="c-tag">&lt;body&gt;</span>
+    <span class="c-tag">&lt;h1&gt;</span>Bonjour le monde !<span class="c-tag">&lt;/h1&gt;</span>
+    <span class="c-tag">&lt;p&gt;</span>Mon premier paragraphe.<span class="c-tag">&lt;/p&gt;</span>
+    <span class="c-tag">&lt;a</span> <span class="c-attr">href</span>=<span class="c-val">"https://google.com"</span><span class="c-tag">&gt;</span>Lien<span class="c-tag">&lt;/a&gt;</span>
+  <span class="c-tag">&lt;/body&gt;</span>
+<span class="c-tag">&lt;/html&gt;</span></code>
+      </div>
+
+      <div class="two-col">
+        <div class="info-card">
+          <h4>Balises essentielles</h4>
+          <ul>
+            <li>h1 à h6 — titres</li>
+            <li>p — paragraphe</li>
+            <li>a — lien hypertexte</li>
+            <li>img — image</li>
+            <li>ul / ol / li — listes</li>
+            <li>div / span — conteneurs</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>Règles à retenir</h4>
+          <ul>
+            <li>Toujours fermer les balises</li>
+            <li>Indenter le code</li>
+            <li>Attributs entre guillemets</li>
+            <li>Un seul &lt;h1&gt; par page</li>
+            <li>Alt obligatoire sur img</li>
+            <li>Respect de la hiérarchie</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tag-row">
+        <span class="tag-pill">&lt;header&gt;</span>
+        <span class="tag-pill">&lt;nav&gt;</span>
+        <span class="tag-pill">&lt;main&gt;</span>
+        <span class="tag-pill">&lt;section&gt;</span>
+        <span class="tag-pill">&lt;article&gt;</span>
+        <span class="tag-pill">&lt;footer&gt;</span>
+      </div>
+      <p class="tag-sub">Balises sémantiques HTML5 — décrivent le rôle du contenu</p>
+    </div>
+  </div>
+
+  <!-- BLOC 3 : CSS -->
+  <div class="block" id="b3">
+    <div class="block-header" onclick="toggle('b3')">
+      <span class="time-badge tb-theory">0:50 – 1:25</span>
+      <div class="block-title-wrap">
+        <div class="block-title">CSS — Le style et la mise en page</div>
+        <div class="block-subtitle">Sélecteurs, propriétés, box model, flexbox</div>
+      </div>
+      <div class="block-icons">
+        <div class="icon-sq"></div>
+        <div class="icon-sq"></div>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="block-body">
+      <div class="divider"></div>
+
+      <div class="obj-box">
+        <strong>Objectif :</strong> Apprendre à styliser une page HTML avec les couleurs, polices, espacements et les bases du positionnement. Comprendre le modèle de boîte.
+      </div>
+
+      <p style="font-size:13px;color:#888;margin-bottom:6px;">Syntaxe CSS et exemples de propriétés :</p>
+      <div class="css-wrap">
+        <code><span class="c-cmt">/* Sélecteur { propriété: valeur; } */</span>
+
+<span class="c-prop">body</span> {
+  <span class="c-attr">font-family</span>: <span class="c-val">Arial, sans-serif</span>;
+  <span class="c-attr">background-color</span>: <span class="c-val">#f5f5f5</span>;
+  <span class="c-attr">margin</span>: <span class="c-num">0</span>;
+}
+
+<span class="c-prop">h1</span> {
+  <span class="c-attr">color</span>: <span class="c-val">#333333</span>;
+  <span class="c-attr">font-size</span>: <span class="c-val">32px</span>;
+  <span class="c-attr">text-align</span>: <span class="c-val">center</span>;
+}
+
+<span class="c-prop">.carte</span> { <span class="c-cmt">/* classe */</span>
+  <span class="c-attr">background</span>: <span class="c-val">white</span>;
+  <span class="c-attr">padding</span>: <span class="c-val">20px</span>;
+  <span class="c-attr">border-radius</span>: <span class="c-val">8px</span>;
+  <span class="c-attr">box-shadow</span>: <span class="c-val">0 2px 8px rgba(0,0,0,0.1)</span>;
+}
+
+<span class="c-prop">#menu</span> { <span class="c-cmt">/* identifiant */</span>
+  <span class="c-attr">display</span>: <span class="c-val">flex</span>;
+  <span class="c-attr">gap</span>: <span class="c-val">16px</span>;
+  <span class="c-attr">justify-content</span>: <span class="c-val">center</span>;
+}</code>
+      </div>
+
+      <div class="two-col">
+        <div class="info-card">
+          <h4>Box Model</h4>
+          <ul>
+            <li>content — le contenu</li>
+            <li>padding — espace intérieur</li>
+            <li>border — la bordure</li>
+            <li>margin — espace extérieur</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>Flexbox (bases)</h4>
+          <ul>
+            <li>display: flex</li>
+            <li>flex-direction: row/column</li>
+            <li>justify-content: center</li>
+            <li>align-items: center</li>
+            <li>gap: 16px</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <p><strong>3 façons de lier le CSS :</strong> (1) Fichier externe &lt;link rel="stylesheet"&gt; — recommandé. (2) Balise &lt;style&gt; dans le &lt;head&gt;. (3) Attribut style="" directement dans la balise — à éviter.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSE -->
+  <div class="block" id="bp">
+    <div class="block-header" onclick="toggle('bp')">
+      <span class="time-badge tb-break">1:25 – 1:35</span>
+      <div class="block-title-wrap">
+        <div class="block-title">Pause</div>
+        <div class="block-subtitle">10 minutes de repos</div>
+      </div>
+      <div class="block-icons">
+        <div class="icon-sq"></div>
+        <div class="icon-sq"></div>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="block-body">
+      <div class="divider"></div>
+      <div class="tip-box">
+        <span class="tip-icon">☕</span>
+        <p>Profitez de cette pause pour noter vos questions, relire vos notes, ou simplement vous étirer. Les questions sont les bienvenues à la reprise !</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PARTIE 2 — TRAVAUX PRATIQUES
+  ═══════════════════════════════════ -->
+  <div class="section-label">Partie 2 — Travaux pratiques</div>
+
+  <!-- TP 1 -->
+  <div class="block" id="b4">
+    <div class="block-header" onclick="toggle('b4')">
+      <span class="time-badge tb-practice">1:35 – 2:00</span>
+      <div class="block-title-wrap">
+        <div class="block-title">TP 1 — Mise en place de l'environnement</div>
+        <div class="block-subtitle">VS Code, première page HTML</div>
+      </div>
+      <div class="block-icons">
+        <div class="icon-sq"></div>
+        <div class="icon-sq"></div>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="block-body">
+      <div class="divider"></div>
+      <div class="practice-box">
+        <h4>▶  Exercice guidé — Étape par étape</h4>
+        <ol>
+          <li>Installer VS Code (si pas déjà fait)</li>
+          <li>Créer un dossier <code style="background:#d4f0e8;padding:1px 5px;border-radius:3px;font-size:12px;">mon-site-web</code> sur le bureau</li>
+          <li>Ouvrir le dossier dans VS Code</li>
+          <li>Créer le fichier <code style="background:#d4f0e8;padding:1px 5px;border-radius:3px;font-size:12px;">index.html</code></li>
+          <li>Taper <code style="background:#d4f0e8;padding:1px 5px;border-radius:3px;font-size:12px;">!</code> puis <kbd style="background:#fff;border:1px solid #ccc;border-radius:3px;padding:1px 5px;font-size:11px;">Tab</kbd> pour générer la structure (Emmet)</li>
+          <li>Ajouter un titre h1 avec votre prénom</li>
+          <li>Ajouter un paragraphe de présentation</li>
+          <li>Ouvrir dans le navigateur (double-clic sur le fichier)</li>
+        </ol>
+      </div>
+      <div class="info-card" style="margin-top:10px;">
+        <h4>Extensions VS Code recommandées</h4>
+        <ul>
+          <li>Live Server — recharge auto le navigateur</li>
+          <li>Prettier — formate le code automatiquement</li>
+          <li>HTML CSS Support — autocomplétion</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TP 2 -->
+  <div class="block" id="b5">
+    <div class="block-header" onclick="toggle('b5')">
+      <span class="time-badge tb-practice">2:00 – 2:30</span>
+      <div class="block-title-wrap">
+        <div class="block-title">TP 2 — Créer une page de profil personnelle</div>
+        <div class="block-subtitle">HTML + CSS complets, rendu final</div>
+      </div>
+      <div class="block-icons">
+        <div class="icon-sq"></div>
+        <div class="icon-sq"></div>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="block-body">
+      <div class="divider"></div>
+      <div class="practice-box">
+        <h4>⭐  Projet final de séance</h4>
+        <ol>
+          <li>Créer <code style="background:#d4f0e8;padding:1px 5px;border-radius:3px;font-size:12px;">style.css</code> dans le même dossier</li>
+          <li>Lier le CSS dans le HTML avec &lt;link&gt;</li>
+          <li>Ajouter une photo (ou un placeholder coloré en CSS)</li>
+          <li>Créer une section "À propos" avec un paragraphe</li>
+          <li>Ajouter une liste de 3 compétences ou hobbies</li>
+          <li>Styliser : fond, couleurs, polices, marges</li>
+          <li>Centrer le contenu avec flexbox</li>
+          <li>Ajouter une barre de navigation simple en haut</li>
+        </ol>
+      </div>
+      <div class="css-wrap" style="margin-top:10px;">
+        <code><span class="c-cmt">/* Style de base pour la page profil */</span>
+<span class="c-prop">body</span> {
+  <span class="c-attr">font-family</span>: <span class="c-val">'Segoe UI', sans-serif</span>;
+  <span class="c-attr">display</span>: <span class="c-val">flex</span>;
+  <span class="c-attr">flex-direction</span>: <span class="c-val">column</span>;
+  <span class="c-attr">align-items</span>: <span class="c-val">center</span>;
+  <span class="c-attr">background</span>: <span class="c-val">#f0f4ff</span>;
+}
+
+<span class="c-prop">.profil</span> {
+  <span class="c-attr">background</span>: <span class="c-val">white</span>;
+  <span class="c-attr">padding</span>: <span class="c-val">40px</span>;
+  <span class="c-attr">border-radius</span>: <span class="c-val">12px</span>;
+  <span class="c-attr">max-width</span>: <span class="c-val">500px</span>;
+  <span class="c-attr">width</span>: <span class="c-val">100%</span>;
+  <span class="c-attr">margin</span>: <span class="c-val">40px auto</span>;
+}</code>
+      </div>
+      <div class="tip-box" style="margin-top:10px;">
+        <span class="tip-icon">🏆</span>
+        <p><strong>Résultat attendu :</strong> une page web complète et stylisée, visible dans le navigateur, contenant votre profil personnel avec textes, listes et mise en forme CSS.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BILAN -->
+  <div class="block" id="b6">
+    <div class="block-header" onclick="toggle('b6')">
+      <span class="time-badge tb-break">2:20 – 2:30</span>
+      <div class="block-title-wrap">
+        <div class="block-title">Bilan &amp; récapitulatif</div>
+        <div class="block-subtitle">Ce qu'on a appris, questions, prochaine séance</div>
+      </div>
+      <div class="block-icons">
+        <div class="icon-sq"></div>
+        <div class="icon-sq"></div>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="block-body">
+      <div class="divider"></div>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="num">3</div>
+          <div class="lbl">Technologies vues</div>
+        </div>
+        <div class="summary-card">
+          <div class="num">2</div>
+          <div class="lbl">TPs réalisés</div>
+        </div>
+        <div class="summary-card">
+          <div class="num">1</div>
+          <div class="lbl">Page web créée</div>
+        </div>
+      </div>
+
+      <div class="info-card" style="margin-bottom:10px;">
+        <h4>Notions maîtrisées aujourd'hui</h4>
+        <ul>
+          <li>Comment fonctionne un navigateur web</li>
+          <li>Structure de base d'un document HTML</li>
+          <li>Balises essentielles (h1-h6, p, a, img, ul…)</li>
+          <li>Syntaxe CSS (sélecteur, propriété, valeur)</li>
+          <li>Modèle de boîte (box model)</li>
+          <li>Centrage avec Flexbox</li>
+          <li>Utilisation de VS Code + Live Server</li>
+        </ul>
+      </div>
+
+      <div class="practice-box">
+        <h4>→  Travail à la maison</h4>
+        <ol>
+          <li>Compléter et enrichir votre page profil</li>
+          <li>Ajouter une deuxième page (contact.html) et un lien entre les deux</li>
+          <li>Explorer les propriétés CSS : couleurs, ombres, transitions</li>
+          <li>Regarder : "C'est quoi le HTML ?" sur MDN Web Docs</li>
+        </ol>
+      </div>
+
+      <div class="tip-box" style="margin-top:10px;">
+        <span class="tip-icon">📅</span>
+        <p><strong>Prochaine séance :</strong> CSS avancé — responsive design, media queries, Grid layout et introduction à JavaScript.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- .wrap -->
+
+<script>
+  function toggle(id) {
+    document.getElementById(id).classList.toggle('open');
+  }
+  function toggleAll(open) {
+    ['b1','b2','b3','bp','b4','b5','b6'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (open) el.classList.add('open');
+      else el.classList.remove('open');
+    });
+  }
+</script>
+</body>
+</html>
